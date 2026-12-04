@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TWM Shop - Tai Wai Madrassa </title>
+    <title>TWM Shop - Tai Wai Madrassa</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -15,7 +15,7 @@
             color: #1c1917;
         }
         .madrassa-header {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid #e7e5e4;
         }
@@ -26,191 +26,266 @@
         }
         .card-madrassa:hover {
             border-color: #059669;
-            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.08);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.08);
         }
         .tab-btn.active {
-            border-bottom: 3px solid #059669;
-            color: #047857;
-            font-weight: 700;
+            background-color: #059669;
+            color: #ffffff;
+            border-color: #059669;
+            font-weight: 600;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
-    
 </head>
 <body class="min-h-screen flex flex-col font-sans">
 
     <!-- Header -->
-    <header class="madrassa-header sticky top-0 z-50 px-4 py-3 shadow-lg">
-        <div class="max-w-md mx-auto flex items-center justify-between">
+    <header class="madrassa-header sticky top-0 z-50 px-4 sm:px-6 py-3.5 shadow-sm">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-teal-700 flex items-center justify-center text-white font-bold text-lg shadow-md border border-sky-300/30">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-white font-bold text-lg shadow-sm">
                     <i class="fa-solid fa-mosque"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-base text-sky-200 leading-tight">Tai Wai Madrassa Shop</h1>
-                    <p class="text-[11px] text-slate-400">Official Mosque & Community Catalog</p>
+                    <h1 class="font-bold text-base sm:text-lg text-stone-900 leading-tight">Tai Wai Madrassa Shop</h1>
+                    <p class="text-xs text-stone-500">Official Mosque & Community Catalog</p>
                 </div>
             </div>
             <!-- STUDENT LOGIN BUTTON -->
-            <button onclick="openStudentLoginModal()" id="studentStatusBtn" class="bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 text-xs px-3 py-1.5 rounded-xl border border-sky-500/30 font-medium transition-all flex items-center gap-1.5">
-                <i class="fa-solid fa-graduation-cap"></i> <span id="loginBtnText">Student Login</span>
+            <button onclick="openStudentLoginModal()" id="studentStatusBtn" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-emerald-200 font-semibold transition-all flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-graduation-cap text-emerald-600"></i> <span id="loginBtnText">Student Login</span>
             </button>
         </div>
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-md w-full mx-auto p-4 flex flex-col gap-4">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
 
         <!-- Student Active Notice -->
-        <div id="studentActiveBanner" class="hidden bg-emerald-950/60 border border-emerald-500/40 rounded-2xl p-3 flex items-center justify-between shadow-md">
-            <div class="flex items-center gap-2.5 text-xs text-emerald-300">
-                <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <div id="studentActiveBanner" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3 text-xs sm:text-sm text-emerald-900">
+                <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
                 <div>
-                    <p class="font-semibold text-emerald-200">HK Student Pricing Active</p>
-                    <p class="text-[10px] text-emerald-400/80">Special discounts applied to eligible items</p>
+                    <p class="font-bold text-emerald-900">HK Student Pricing Active</p>
+                    <p class="text-xs text-emerald-700">Special discounts applied to eligible items</p>
                 </div>
             </div>
-            <button onclick="logoutStudent()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">Logout</button>
+            <button onclick="logoutStudent()" class="text-xs bg-white hover:bg-stone-100 text-stone-700 font-medium px-3 py-1.5 rounded-lg border border-stone-300">Logout</button>
         </div>
 
-        <!-- Madrassa Location & Contact Info Banner -->
-        <div class="card-madrassa rounded-2xl p-4 flex flex-col gap-3">
-            <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0 mt-0.5 border border-sky-500/20">
-                    <i class="fa-solid fa-location-dot text-base"></i>
-                </div>
-                <div class="text-xs text-slate-300 space-y-1">
-                    <p class="font-semibold text-slate-100 text-sm flex items-center gap-2">
-                        Tai Wai Madrassa Shop <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/30">NGO Venture</span>
-                    </p>
-                    <p class="text-slate-300 font-medium leading-relaxed">
-                        <i class="fa-solid fa-map-pin text-sky-400 mr-1.5"></i> G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK
-                    </p>
-                </div>
-            </div>
-
-            <hr class="border-slate-700/50">
-
-            <!-- Contact Details & WhatsApp Payment Notice -->
-            <div class="space-y-2.5 text-xs">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-slate-300">
-                    <a href="tel:+85259813744" class="hover:text-sky-300 flex items-center gap-2">
-                        <i class="fa-solid fa-phone text-sky-400"></i> +852 5981 3744
-                    </a>
-                    <a href="mailto:taiwaimadrassa@gmail.com" class="hover:text-sky-300 flex items-center gap-2">
-                        <i class="fa-solid fa-envelope text-sky-400"></i> taiwaimadrassa@gmail.com
-                    </a>
-                </div>
-
-                <div class="bg-slate-900/90 border border-sky-900/60 rounded-xl p-3 flex items-center justify-between mt-2 gap-2">
-                    <div class="space-y-0.5">
-                        <p class="text-slate-200 font-semibold text-xs">Online Payment / Orders</p>
-                        <p class="text-[11px] text-slate-400">Payment system setting up. Click below for WhatsApp details!</p>
+        <!-- Top Bento Section: Location + WhatsApp Order + Quick Tools -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Location & Contact Card (2 columns on desktop) -->
+            <div class="card-madrassa rounded-2xl p-4 sm:p-5 lg:col-span-2 flex flex-col justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-200">
+                        <i class="fa-solid fa-location-dot text-base"></i>
                     </div>
-                    <a href="https://wa.me/85259813744?text=Assalamu%20Alaikum,%20I%20have%20an%20inquiry%20regarding%20Tai%20Wai%20Madrassa%20Shop" target="_blank" 
-                       class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors shadow-sm">
-                        <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                    <div class="text-xs sm:text-sm text-stone-700 space-y-1">
+                        <p class="font-bold text-stone-900 text-sm sm:text-base flex flex-wrap items-center gap-2">
+                            Tai Wai Madrassa Shop
+                            <span class="text-[11px] bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-300 font-semibold">NGO Venture</span>
+                        </p>
+                        <p class="text-stone-600 font-medium leading-relaxed">
+                            <i class="fa-solid fa-map-pin text-emerald-600 mr-1.5"></i> G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-stone-700 border-t border-stone-100 pt-3">
+                    <a href="tel:+85259813744" class="hover:text-emerald-700 font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-emerald-600"></i> +852 5981 3744
+                    </a>
+                    <a href="mailto:taiwaimadrassa@gmail.com" class="hover:text-emerald-700 font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-emerald-600"></i> taiwaimadrassa@gmail.com
                     </a>
                 </div>
             </div>
-        </div>
 
-        <!-- Scanner Mode Cards -->
-        <div class="grid grid-cols-2 gap-3">
-            <button onclick="showComingSoon('Barcode Scanner')" class="card-madrassa rounded-xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:border-sky-500/50 transition-all active:scale-95 relative overflow-hidden">
-                <span class="absolute top-1.5 right-1.5 bg-amber-500/20 text-amber-300 text-[9px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/30">
-                    Coming Soon
-                </span>
-                <div class="w-10 h-10 rounded-full bg-sky-500/10 text-sky-400 flex items-center justify-center text-lg mt-2 border border-sky-500/20">
-                    <i class="fa-solid fa-barcode"></i>
+            <!-- Order / WhatsApp Card (1 column on desktop) -->
+            <div class="bg-emerald-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-md">
+                <div class="space-y-1">
+                    <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Direct Order & Stock Check</span>
+                    <p class="text-sm sm:text-base font-bold">Order via WhatsApp</p>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed">Tap any item below to check price, or message us directly with your item list.</p>
                 </div>
-                <span class="text-xs font-semibold text-slate-200">Scan Barcode</span>
-            </button>
+                <a href="https://wa.me/85259813744?text=Assalamu%20Alaikum,%20I%20have%20an%20inquiry%20regarding%20Tai%20Wai%20Madrassa%20Shop" target="_blank"
+                   class="w-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
 
-            <button onclick="showComingSoon('Visual AI Camera')" class="card-madrassa rounded-xl p-3 flex flex-col items-center justify-center text-center gap-1.5 hover:border-sky-500/50 transition-all active:scale-95 relative overflow-hidden">
-                <span class="absolute top-1.5 right-1.5 bg-amber-500/20 text-amber-300 text-[9px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/30">
-                    Coming Soon
-                </span>
-                <div class="w-10 h-10 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg mt-2 border border-amber-500/20">
-                    <i class="fa-solid fa-camera"></i>
+        <!-- Search & Filter Bar -->
+        <div class="card-madrassa rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Search Input -->
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search 95+ items (e.g., Atta, Cp mid wings, Milk, Paratha)..."
+                       class="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-10 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors">
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1.5">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
+                <button onclick="filterCategory('all')" id="tab-all" class="tab-btn active px-3.5 py-2 rounded-xl border border-stone-200 text-xs whitespace-nowrap text-stone-700 hover:border-emerald-500 transition-colors">All Items</button>
+                <button onclick="filterCategory('flour')" id="tab-flour" class="tab-btn px-3.5 py-2 rounded-xl border border-stone-200 text-xs whitespace-nowrap text-stone-700 hover:border-emerald-500 transition-colors">Flour & Dals</button>
+                <button onclick="filterCategory('spices')" id="tab-spices" class="tab-btn px-3.5 py-2 rounded-xl border border-stone-200 text-xs whitespace-nowrap text-stone-700 hover:border-emerald-500 transition-colors">Spices & Oil</button>
+                <button onclick="filterCategory('snacks')" id="tab-snacks" class="tab-btn px-3.5 py-2 rounded-xl border border-stone-200 text-xs whitespace-nowrap text-stone-700 hover:border-emerald-500 transition-colors">Drinks & Snacks</button>
+                <button onclick="filterCategory('frozen')" id="tab-frozen" class="tab-btn px-3.5 py-2 rounded-xl border border-stone-200 text-xs whitespace-nowrap text-stone-700 hover:border-emerald-500 transition-colors">Frozen & Poultry</button>
+            </div>
+        </div>
+
+        <!-- Item Count Bar -->
+        <div class="flex items-center justify-between text-xs text-stone-500 px-1">
+            <span id="itemCountLabel">Showing all items</span>
+            <span>Tap any item to order</span>
+        </div>
+
+        <!-- Responsive Inventory Grid: 1 col phone, 2 col tablet, 3 col laptop -->
+        <div id="itemList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- Coming Soon Features (Placed cleanly below catalog) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button onclick="showComingSoon('Barcode Scanner')" class="card-madrassa rounded-xl p-3.5 flex items-center justify-between hover:border-emerald-500 transition-all text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-base border border-emerald-200">
+                        <i class="fa-solid fa-barcode"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-stone-800">Scan Barcode</p>
+                        <p class="text-[11px] text-stone-500">In-store product price lookup</p>
+                    </div>
                 </div>
-                <span class="text-xs font-semibold text-slate-200">Snap Photo AI</span>
+                <span class="bg-amber-100 text-amber-800 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-amber-300">Coming Soon</span>
+            </button>
+
+            <button onclick="showComingSoon('Visual AI Camera')" class="card-madrassa rounded-xl p-3.5 flex items-center justify-between hover:border-emerald-500 transition-all text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-base border border-amber-200">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-stone-800">Snap Photo AI</p>
+                        <p class="text-[11px] text-stone-500">Identify grocery items by photo</p>
+                    </div>
+                </div>
+                <span class="bg-amber-100 text-amber-800 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-amber-300">Coming Soon</span>
             </button>
         </div>
-
-        <!-- Search Bar -->
-        <div class="relative">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search item (e.g., Cp mid wings, Atta, Milk, Paratha)..." 
-                   class="w-full bg-slate-800/90 border border-slate-700/80 rounded-xl pl-10 pr-10 py-3 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-sky-500 transition-colors shadow-inner">
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 p-2">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <!-- Category Tabs -->
-        <div class="flex border-b border-slate-800 text-xs overflow-x-auto no-scrollbar gap-2 pt-1">
-            <button onclick="filterCategory('all')" id="tab-all" class="tab-btn active px-3 py-2 whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors">All Items</button>
-            <button onclick="filterCategory('flour')" id="tab-flour" class="tab-btn px-3 py-2 whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors">Flour & Dals</button>
-            <button onclick="filterCategory('spices')" id="tab-spices" class="tab-btn px-3 py-2 whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors">Spices & Oil</button>
-            <button onclick="filterCategory('snacks')" id="tab-snacks" class="tab-btn px-3 py-2 whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors">Drinks & Snacks</button>
-            <button onclick="filterCategory('frozen')" id="tab-frozen" class="tab-btn px-3 py-2 whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors">Frozen & Poultry</button>
-        </div>
-
-        <!-- Inventory List -->
-        <div id="itemList" class="flex flex-col gap-2.5"></div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-slate-950 px-4 py-6 text-center text-xs text-slate-500 mt-6 space-y-2">
-        <p class="font-medium text-slate-300">Tai Wai Madrassa & Mosque Shop • Community NGO Services</p>
+    <footer class="border-t border-stone-200 bg-white px-4 py-6 text-center text-xs text-stone-500 mt-8 space-y-1.5">
+        <p class="font-bold text-stone-800">Tai Wai Madrassa & Mosque Shop • Community NGO Services</p>
         <p>G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK</p>
-        <p><a href="mailto:taiwaimadrassa@gmail.com" class="text-sky-400 underline">taiwaimadrassa@gmail.com</a> • <a href="tel:+85259813744" class="text-sky-400 underline">+852 5981 3744</a></p>
+        <p><a href="mailto:taiwaimadrassa@gmail.com" class="text-emerald-700 font-medium underline">taiwaimadrassa@gmail.com</a> • <a href="tel:+85259813744" class="text-emerald-700 font-medium underline">+852 5981 3744</a></p>
     </footer>
 
-    <!-- Modal: Student Login -->
-    <div id="studentLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="card-madrassa border-slate-700 w-full max-w-sm rounded-2xl p-6 shadow-2xl space-y-4">
+    <!-- Floating Quick Help & Price Lookup Button -->
+    <button onclick="openQuickHelpModal()" title="Quick Help & Price Check"
+            class="fixed bottom-5 right-5 z-40 bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-3 rounded-full shadow-lg border border-emerald-500 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-transform active:scale-95">
+        <i class="fa-solid fa-circle-question text-base"></i>
+        <span>Quick Help</span>
+    </button>
+
+    <!-- Modal: Quick Help & Instant Price Lookup -->
+    <div id="quickHelpModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white border border-stone-200 w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
-                    <i class="fa-solid fa-graduation-cap text-sky-400"></i> HK Student Verification
+                <h3 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-amber-500"></i> Instant Shop Help
                 </h3>
-                <button onclick="closeStudentLoginModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="closeQuickHelpModal()" class="text-stone-400 hover:text-stone-700">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-                Enter your Hong Kong school email (ending in <span class="text-sky-300 font-semibold">.edu.hk</span> or school domain) to unlock special student pricing instantly.
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="setQuickHelpReply('stock')" class="bg-stone-50 hover:bg-emerald-50 border border-stone-200 rounded-xl p-2.5 text-left text-stone-800 font-semibold">
+                    Is an item in stock?
+                </button>
+                <button onclick="setQuickHelpReply('order')" class="bg-stone-50 hover:bg-emerald-50 border border-stone-200 rounded-xl p-2.5 text-left text-stone-800 font-semibold">
+                    How do I order?
+                </button>
+                <button onclick="setQuickHelpReply('student')" class="bg-stone-50 hover:bg-emerald-50 border border-stone-200 rounded-xl p-2.5 text-left text-stone-800 font-semibold">
+                    HK Student discount?
+                </button>
+                <button onclick="setQuickHelpReply('location')" class="bg-stone-50 hover:bg-emerald-50 border border-stone-200 rounded-xl p-2.5 text-left text-stone-800 font-semibold">
+                    Shop location?
+                </button>
+            </div>
+
+            <div id="quickHelpAnswer" class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 text-xs text-stone-700 leading-relaxed">
+                Tap a question above or type an item name below to check its price instantly.
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">Instant Price Lookup</label>
+                <input type="text" id="quickPriceInput" oninput="runQuickPriceLookup()" placeholder="Type item name (e.g., Atta, Cp mid wings, Milk)..."
+                       class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-emerald-600">
+                <div id="quickPriceResults" class="mt-2 max-h-40 overflow-y-auto space-y-1.5 text-xs"></div>
+            </div>
+
+            <a href="https://wa.me/85259813744?text=Assalamu%20Alaikum%2C%20I%20checked%20the%20catalog%20and%20want%20to%20confirm%20stock%20for%3A%20" target="_blank"
+               class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-brands fa-whatsapp text-sm"></i> Message on WhatsApp (+852 5981 3744)
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal: Student Login -->
+    <div id="studentLoginModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white border border-stone-200 w-full max-w-sm rounded-2xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-emerald-600"></i> HK Student Verification
+                </h3>
+                <button onclick="closeStudentLoginModal()" class="text-stone-400 hover:text-stone-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+                Enter your Hong Kong school email (ending in <span class="text-emerald-700 font-semibold">.edu.hk</span> or school domain) to unlock special student pricing instantly.
             </p>
-            <input type="email" id="studentEmailInput" placeholder="student@school.edu.hk" 
-                   class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500">
-            <p id="emailErrorMsg" class="hidden text-[11px] text-rose-400 font-medium"></p>
-            <button onclick="submitStudentLogin()" class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold py-2.5 rounded-xl transition-colors shadow-md">
+            <input type="email" id="studentEmailInput" placeholder="student@school.edu.hk"
+                   class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-emerald-600">
+            <p id="emailErrorMsg" class="hidden text-[11px] text-rose-600 font-medium"></p>
+            <button onclick="submitStudentLogin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition-colors shadow-sm">
                 Verify HK Student Status
             </button>
         </div>
     </div>
 
     <!-- Modal: Coming Soon Notice -->
-    <div id="comingSoonModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="card-madrassa border-slate-700 w-full max-w-sm rounded-2xl p-6 shadow-2xl text-center space-y-4">
-            <div class="w-14 h-14 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mx-auto border border-amber-500/30">
+    <div id="comingSoonModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white border border-stone-200 w-full max-w-sm rounded-2xl p-6 shadow-2xl text-center space-y-4">
+            <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto border border-amber-200">
                 <i class="fa-solid fa-clock-rotate-left"></i>
             </div>
             <div>
-                <h3 id="comingSoonTitle" class="text-base font-bold text-slate-100">Feature Coming Soon</h3>
-                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                <h3 id="comingSoonTitle" class="text-base font-bold text-stone-900">Feature Coming Soon</h3>
+                <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
                     Camera scanning is currently being calibrated for our physical product tags. Please use the search bar or category menu to look up item prices!
                 </p>
             </div>
-            <button onclick="closeComingSoon()" class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold py-2.5 rounded-xl transition-colors">
+            <button onclick="closeComingSoon()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition-colors">
                 Got it
             </button>
         </div>
     </div>
 
     <!-- Modal: Product Details -->
-    <div id="productModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="card-madrassa border-slate-700 w-full max-w-md rounded-t-2xl sm:rounded-2xl p-5 shadow-2xl relative">
-            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-slate-700/50 flex items-center justify-center">
+    <div id="productModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white border border-stone-200 w-full max-w-md rounded-t-2xl sm:rounded-2xl p-5 shadow-2xl relative">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-stone-500 hover:text-stone-900 w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div id="productModalContent"></div>
@@ -218,7 +293,6 @@
     </div>
 
     <script>
-        // Complete 93-item master list provided by user (Agraman ti amin a Frozen & Poultry Items!)
         const inventory = [
             // --- Flour, Dals & Grain ---
             { id: 1, name: "Atta 10kg", category: "flour", price: 100, studentPrice: 90, offer: null },
@@ -228,7 +302,7 @@
             { id: 5, name: "Rice 5kg", category: "flour", price: 85, studentPrice: 80, offer: null },
             { id: 6, name: "Sella rice 1kg", category: "flour", price: 20, studentPrice: 18, offer: null },
             { id: 7, name: "Besan 1kg", category: "flour", price: 20, studentPrice: 18, offer: null },
-            { id: 8, name: "Maida 1kg", category: "flour", price: 12, studentPrice: 12, offer: null }, // Protected
+            { id: 8, name: "Maida 1kg", category: "flour", price: 12, studentPrice: 12, offer: null },
             { id: 9, name: "Suji", category: "flour", price: 16, studentPrice: 14, offer: null },
             { id: 10, name: "Corn flour 1kg", category: "flour", price: 16, studentPrice: 14, offer: null },
             { id: 11, name: "Dal channa", category: "flour", price: 20, studentPrice: 18, offer: null },
@@ -297,7 +371,7 @@
             { id: 70, name: "Biscuits", category: "snacks", price: 5, studentPrice: 4, offer: "$25 / Box" },
             { id: 71, name: "Dates 1kg", category: "snacks", price: 30, studentPrice: 28, offer: "$110 for 4 pcs" },
 
-            // --- Frozen & Poultry (Mensa ken nakasagana!) ---
+            // --- Frozen & Poultry ---
             { id: 72, name: "Fresh chicken", category: "frozen", price: 50, studentPrice: 45, offer: "$140 for 3 pcs" },
             { id: 73, name: "Boneless chicken", category: "frozen", price: 60, studentPrice: 50, offer: "$100 for 2 pcs" },
             { id: 74, name: "Minced chicken", category: "frozen", price: 30, studentPrice: 27, offer: null },
@@ -316,14 +390,21 @@
             { id: 86, name: "Shami kebab", category: "frozen", price: 50, studentPrice: 45, offer: "$90 for 2 pcs" },
             { id: 87, name: "Tapal danedar", category: "frozen", price: 45, studentPrice: 40, offer: "$80 for 2 pcs" },
             { id: 88, name: "Tapal green tea", category: "frozen", price: 25, studentPrice: 22, offer: "$40 for 2 pcs" },
-            { id: 89, name: "Dutchlady milk", category: "frozen", price: 18, studentPrice: 18, offer: "$190 / Carton" }, // Protected
-            { id: 90, name: "Jan dairy milk", category: "frozen", price: 12, studentPrice: 12, offer: "$130 / Carton" }, // Protected
-            { id: 91, name: "Pure milk", category: "frozen", price: 12, studentPrice: 12, offer: "$130 / Carton" }, // Protected
+            { id: 89, name: "Dutchlady milk", category: "frozen", price: 18, studentPrice: 18, offer: "$190 / Carton" },
+            { id: 90, name: "Jan dairy milk", category: "frozen", price: 12, studentPrice: 12, offer: "$130 / Carton" },
+            { id: 91, name: "Pure milk", category: "frozen", price: 12, studentPrice: 12, offer: "$130 / Carton" },
             { id: 92, name: "Dairy farm milk", category: "frozen", price: 150, studentPrice: 145, offer: null },
-            { id: 93, name: "Fresh milk", category: "frozen", price: 20, studentPrice: 20, offer: null }, // Protected low-margin
+            { id: 93, name: "Fresh milk", category: "frozen", price: 20, studentPrice: 20, offer: null },
             { id: 94, name: "Mozarella Cheese 2kg", category: "frozen", price: 125, studentPrice: 120, offer: null },
-            { id: 95, name: "Sliced Cheese", category: "frozen", price: 30, studentPrice: 30, offer: null },
+            { id: 95, name: "Sliced Cheese", category: "frozen", price: 30, studentPrice: 30, offer: null }
         ];
+
+        const categoryLabels = {
+            flour: "Flour & Dals",
+            spices: "Spices & Oil",
+            snacks: "Drinks & Snacks",
+            frozen: "Frozen & Poultry"
+        };
 
         let currentCategory = 'all';
         let searchQuery = '';
@@ -333,6 +414,7 @@
 
         function renderList() {
             const container = document.getElementById('itemList');
+            const countLabel = document.getElementById('itemCountLabel');
             container.innerHTML = '';
 
             const filtered = inventory.filter(item => {
@@ -341,11 +423,13 @@
                 return matchesCat && matchesSearch;
             });
 
+            countLabel.innerText = `Showing ${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-10 card-madrassa rounded-xl">
-                        <i class="fa-solid fa-box-open text-3xl text-slate-600 mb-2"></i>
-                        <p class="text-slate-400 text-sm">No items found matching your search.</p>
+                    <div class="col-span-full text-center py-12 card-madrassa rounded-2xl">
+                        <i class="fa-solid fa-box-open text-3xl text-stone-400 mb-2"></i>
+                        <p class="text-stone-600 text-sm font-medium">No items found matching your search.</p>
                     </div>
                 `;
                 return;
@@ -353,21 +437,35 @@
 
             filtered.forEach(item => {
                 const card = document.createElement('div');
-                card.className = "card-madrassa rounded-xl p-3.5 flex items-center justify-between hover:border-sky-500/50 transition-all cursor-pointer shadow-sm active:scale-[0.99]";
+                card.className = "card-madrassa rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all cursor-pointer active:scale-[0.99]";
                 card.onclick = () => showProductModal(item);
 
                 const activePrice = isStudentLoggedIn ? item.studentPrice : item.price;
                 const hasDiscount = isStudentLoggedIn && item.studentPrice < item.price;
 
                 card.innerHTML = `
-                    <div class="flex flex-col gap-0.5">
-                        <span class="font-medium text-slate-100 text-sm">${item.name}</span>
-                        ${item.offer ? `<span class="inline-block bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[10px] px-2 py-0.5 rounded-full font-medium w-fit"><i class="fa-solid fa-tag text-[9px] mr-1"></i>${item.offer}</span>` : ''}
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-1">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold text-stone-400">${categoryLabels[item.category] || item.category}</span>
+                            <h3 class="font-bold text-stone-900 text-sm sm:text-base leading-snug">${item.name}</h3>
+                        </div>
+                        <div class="text-right shrink-0">
+                            ${hasDiscount ? `<span class="text-xs text-stone-400 line-through block">$${item.price}</span>` : ''}
+                            <span class="text-lg font-extrabold ${hasDiscount ? 'text-emerald-600' : 'text-stone-900'}">$${activePrice}</span>
+                            <span class="text-[10px] text-stone-500 block font-medium">${hasDiscount ? 'Student' : 'HKD'}</span>
+                        </div>
                     </div>
-                    <div class="text-right">
-                        ${hasDiscount ? `<span class="text-[11px] text-slate-400 line-through mr-1">$${item.price}</span>` : ''}
-                        <span class="text-base font-bold ${hasDiscount ? 'text-emerald-400' : 'text-sky-300'}">$${activePrice}</span>
-                        <span class="text-[10px] text-slate-400 block">${hasDiscount ? 'Student Price' : 'HKD'}</span>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+                        <div>
+                            ${item.offer
+                                ? `<span class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 text-[11px] px-2.5 py-0.5 rounded-full font-semibold"><i class="fa-solid fa-tag text-[9px] text-amber-600"></i>${item.offer}</span>`
+                                : `<span class="text-[11px] text-stone-400">Standard price</span>`
+                            }
+                        </div>
+                        <span class="text-xs font-semibold text-emerald-700 flex items-center gap-1">
+                            Order <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
                     </div>
                 `;
                 container.appendChild(card);
@@ -410,15 +508,13 @@
         function submitStudentLogin() {
             const emailInput = document.getElementById('studentEmailInput').value.trim().toLowerCase();
             const errorMsg = document.getElementById('emailErrorMsg');
-
             const isHKStudentEmail = emailInput.endsWith('.edu.hk') || emailInput.endsWith('.hk') || emailInput.includes('school');
 
             if (emailInput.includes('@') && isHKStudentEmail) {
                 isStudentLoggedIn = true;
                 closeStudentLoginModal();
                 document.getElementById('studentActiveBanner').classList.remove('hidden');
-                document.getElementById('loginBtnText').innerText = 'HK Student Active';
-                document.getElementById('studentStatusBtn').classList.add('bg-emerald-500/20', 'border-emerald-500/40', 'text-emerald-300');
+                document.getElementById('loginBtnText').innerText = 'Student Active';
                 renderList();
             } else {
                 errorMsg.innerText = "Please enter a valid Hong Kong school email ending in .edu.hk";
@@ -430,7 +526,6 @@
             isStudentLoggedIn = false;
             document.getElementById('studentActiveBanner').classList.add('hidden');
             document.getElementById('loginBtnText').innerText = 'Student Login';
-            document.getElementById('studentStatusBtn').classList.remove('bg-emerald-500/20', 'border-emerald-500/40', 'text-emerald-300');
             renderList();
         }
 
@@ -448,41 +543,40 @@
         function showProductModal(item) {
             const activePrice = isStudentLoggedIn ? item.studentPrice : item.price;
             const hasDiscount = isStudentLoggedIn && item.studentPrice < item.price;
+            const waText = encodeURIComponent(
+                `Assalamu Alaikum! Is *${item.name}* ($${activePrice} HKD) in stock? I would like to order:`
+            );
 
             const content = document.getElementById('productModalContent');
             content.innerHTML = `
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center text-xl font-bold">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl font-bold">
                         <i class="fa-solid fa-cart-shopping"></i>
                     </div>
                     <div>
-                        <h2 class="text-lg font-bold text-slate-100 leading-tight">${item.name}</h2>
-                        <span class="text-xs text-slate-400 uppercase tracking-wider">${item.category}</span>
+                        <h2 class="text-lg font-bold text-stone-900 leading-tight">${item.name}</h2>
+                        <span class="text-xs text-stone-500 uppercase tracking-wider font-semibold">${categoryLabels[item.category] || item.category}</span>
                     </div>
                 </div>
 
-                <div class="bg-slate-900/90 rounded-xl p-4 border border-slate-700/60 mb-4 flex items-center justify-between">
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 mb-4 flex items-center justify-between">
                     <div>
-                        <span class="text-xs text-slate-400 block">${hasDiscount ? 'Student Special Price' : 'Standard Price'}</span>
-                        <span class="text-2xl font-black ${hasDiscount ? 'text-emerald-400' : 'text-sky-300'}">$${activePrice} <span class="text-xs font-normal text-slate-400">HKD</span></span>
+                        <p class="text-xs font-semibold text-stone-600">${hasDiscount ? 'HK Student Price' : 'Standard Price'}</p>
+                        ${item.offer ? `<span class="inline-block mt-1 bg-amber-100 text-amber-800 border border-amber-300 text-[11px] px-2.5 py-0.5 rounded-full font-semibold">${item.offer}</span>` : ''}
                     </div>
-                    ${item.offer ? `
-                        <div class="text-right bg-amber-500/10 border border-amber-500/30 p-2 rounded-lg">
-                            <span class="text-[10px] text-amber-300 font-semibold uppercase block">Multi-Buy Special</span>
-                            <span class="text-sm font-bold text-amber-200">${item.offer}</span>
-                        </div>
-                    ` : ''}
+                    <div class="text-right">
+                        ${hasDiscount ? `<span class="text-xs text-stone-400 line-through block">$${item.price} HKD</span>` : ''}
+                        <span class="text-2xl font-extrabold ${hasDiscount ? 'text-emerald-600' : 'text-stone-900'}">$${activePrice}</span>
+                        <span class="text-xs text-stone-500 font-medium">HKD</span>
+                    </div>
                 </div>
 
-                <div class="text-xs text-slate-400 space-y-1 mb-5">
-                    <p><i class="fa-solid fa-circle-info text-sky-400 mr-1.5"></i> Price accurate as per official Madrassa price list.</p>
-                    <p><i class="fa-solid fa-heart text-rose-400 mr-1.5"></i> All proceeds directly support Tai Wai Madrassa community initiatives.</p>
-                </div>
-
-                <button onclick="closeProductModal()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-semibold py-2.5 rounded-xl transition-colors shadow-md">
-                    Done
-                </button>
+                <a href="https://wa.me/85259813744?text=${waText}" target="_blank"
+                   class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Ask Stock / Order on WhatsApp
+                </a>
             `;
+
             document.getElementById('productModal').classList.remove('hidden');
             document.getElementById('productModal').classList.add('flex');
         }
@@ -491,6 +585,7 @@
             document.getElementById('productModal').classList.add('hidden');
             document.getElementById('productModal').classList.remove('flex');
         }
+
         function openQuickHelpModal() {
             const modal = document.getElementById('quickHelpModal');
             modal.classList.remove('hidden');
@@ -506,13 +601,13 @@
         function setQuickHelpReply(topic) {
             const box = document.getElementById('quickHelpAnswer');
             if (topic === 'stock') {
-                box.innerHTML = '<strong class="text-sky-300">Stock check:</strong> Prices are listed directly in the catalog and price lookup below. Send the exact item name and quantity on WhatsApp to confirm live stock before heading over.';
+                box.innerHTML = '<strong class="text-emerald-800">Stock check:</strong> Prices are listed directly in the catalog and lookup below. Tap any item and hit <strong>Ask Stock / Order on WhatsApp</strong> to confirm live stock.';
             } else if (topic === 'order') {
-                box.innerHTML = '<strong class="text-sky-300">How to order:</strong> Tap any item in the list to open its details and click <strong>Ask Stock / Order on WhatsApp</strong>, or message <span class="text-emerald-300">+852 5981 3744</span> with your item list.';
+                box.innerHTML = '<strong class="text-emerald-800">How to order:</strong> Tap any item card and click <strong>Ask Stock / Order on WhatsApp</strong>, or message <span class="text-emerald-700 font-semibold">+852 5981 3744</span> with your list.';
             } else if (topic === 'student') {
-                box.innerHTML = '<strong class="text-sky-300">HK Student pricing:</strong> Click <strong>Student Login</strong> in the top bar and enter a valid Hong Kong school email (such as <span class="text-sky-300">.edu.hk</span>) to see discounted student prices automatically.';
+                box.innerHTML = '<strong class="text-emerald-800">HK Student pricing:</strong> Click <strong>Student Login</strong> in the top bar and enter a valid Hong Kong school email (<span class="text-emerald-700 font-semibold">.edu.hk</span>) to unlock discounted prices.';
             } else {
-                box.innerHTML = '<strong class="text-sky-300">Location:</strong> G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK. Message WhatsApp first to confirm availability before visiting.';
+                box.innerHTML = '<strong class="text-emerald-800">Location:</strong> G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK. Message WhatsApp first to confirm availability.';
             }
         }
 
@@ -525,72 +620,17 @@
             }
             const matches = inventory.filter(item => item.name.toLowerCase().includes(q)).slice(0, 6);
             if (matches.length === 0) {
-                out.innerHTML = '<p class="text-slate-500 py-1">No matching item in catalog.</p>';
+                out.innerHTML = '<p class="text-stone-500 py-1">No matching item in catalog.</p>';
                 return;
             }
             out.innerHTML = matches.map(item => {
                 const price = isStudentLoggedIn ? item.studentPrice : item.price;
-                return `<div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-1.5">
-                    <span class="text-slate-200">${item.name}</span>
-                    <span class="font-bold text-sky-300">$${price} HKD</span>
+                return `<div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-lg px-3 py-1.5">
+                    <span class="text-stone-800 font-medium">${item.name}</span>
+                    <span class="font-bold text-emerald-700">$${price} HKD</span>
                 </div>`;
             }).join('');
         }
     </script>
-    <!-- Floating Quick Help & Price Lookup Button -->
-    <button onclick="openQuickHelpModal()" title="Quick Help & Price Check"
-            class="fixed bottom-5 right-5 z-40 bg-sky-600 hover:bg-sky-500 text-white px-4 py-3 rounded-full shadow-xl border border-sky-300/30 text-xs font-semibold flex items-center gap-2 transition-transform active:scale-95">
-        <i class="fa-solid fa-circle-question text-sm"></i>
-        <span>Quick Help</span>
-    </button>
-
-    <!-- Modal: Quick Help & Instant Price Lookup -->
-    <div id="quickHelpModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="card-madrassa border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
-                    <i class="fa-solid fa-bolt text-amber-400"></i> Instant Shop Help
-                </h3>
-                <button onclick="closeQuickHelpModal()" class="text-slate-400 hover:text-white">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 text-xs">
-                <button onclick="setQuickHelpReply('stock')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
-                    Is an item in stock?
-                </button>
-                <button onclick="setQuickHelpReply('order')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
-                    How do I order?
-                </button>
-                <button onclick="setQuickHelpReply('student')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
-                    HK Student discount?
-                </button>
-                <button onclick="setQuickHelpReply('location')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
-                    Shop location?
-                </button>
-            </div>
-
-            <div id="quickHelpAnswer" class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
-                Tap a question above or type an item name below to check its price instantly.
-            </div>
-
-            <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Instant Price Lookup</label>
-                <input type="text" id="quickPriceInput" oninput="runQuickPriceLookup()" placeholder="Type item name (e.g., Atta, Cp mid wings, Milk)..."
-                       class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500">
-                <div id="quickPriceResults" class="mt-2 max-h-40 overflow-y-auto space-y-1.5 text-xs"></div>
-            </div>
-
-            <a href="https://wa.me/85259813744?text=Assalamu%20Alaikum%2C%20I%20checked%20the%20catalog%20and%20want%20to%20confirm%20stock%20for%3A%20" target="_blank"
-               class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
-                <i class="fa-brands fa-whatsapp text-sm"></i> Message on WhatsApp (+852 5981 3744)
-            </a>
-        </div>
-    </div>
 </body>
 </html>
-
-
-
-
