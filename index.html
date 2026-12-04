@@ -490,7 +490,103 @@
             document.getElementById('productModal').classList.add('hidden');
             document.getElementById('productModal').classList.remove('flex');
         }
+        function openQuickHelpModal() {
+            const modal = document.getElementById('quickHelpModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuickHelpModal() {
+            const modal = document.getElementById('quickHelpModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setQuickHelpReply(topic) {
+            const box = document.getElementById('quickHelpAnswer');
+            if (topic === 'stock') {
+                box.innerHTML = '<strong class="text-sky-300">Stock check:</strong> Prices are listed directly in the catalog and price lookup below. Send the exact item name and quantity on WhatsApp to confirm live stock before heading over.';
+            } else if (topic === 'order') {
+                box.innerHTML = '<strong class="text-sky-300">How to order:</strong> Tap any item in the list to open its details and click <strong>Ask Stock / Order on WhatsApp</strong>, or message <span class="text-emerald-300">+852 5981 3744</span> with your item list.';
+            } else if (topic === 'student') {
+                box.innerHTML = '<strong class="text-sky-300">HK Student pricing:</strong> Click <strong>Student Login</strong> in the top bar and enter a valid Hong Kong school email (such as <span class="text-sky-300">.edu.hk</span>) to see discounted student prices automatically.';
+            } else {
+                box.innerHTML = '<strong class="text-sky-300">Location:</strong> G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK. Message WhatsApp first to confirm availability before visiting.';
+            }
+        }
+
+        function runQuickPriceLookup() {
+            const q = document.getElementById('quickPriceInput').value.trim().toLowerCase();
+            const out = document.getElementById('quickPriceResults');
+            if (!q) {
+                out.innerHTML = '';
+                return;
+            }
+            const matches = inventory.filter(item => item.name.toLowerCase().includes(q)).slice(0, 6);
+            if (matches.length === 0) {
+                out.innerHTML = '<p class="text-slate-500 py-1">No matching item in catalog.</p>';
+                return;
+            }
+            out.innerHTML = matches.map(item => {
+                const price = isStudentLoggedIn ? item.studentPrice : item.price;
+                return `<div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-1.5">
+                    <span class="text-slate-200">${item.name}</span>
+                    <span class="font-bold text-sky-300">$${price} HKD</span>
+                </div>`;
+            }).join('');
+        }
     </script>
+    <!-- Floating Quick Help & Price Lookup Button -->
+    <button onclick="openQuickHelpModal()" title="Quick Help & Price Check"
+            class="fixed bottom-5 right-5 z-40 bg-sky-600 hover:bg-sky-500 text-white px-4 py-3 rounded-full shadow-xl border border-sky-300/30 text-xs font-semibold flex items-center gap-2 transition-transform active:scale-95">
+        <i class="fa-solid fa-circle-question text-sm"></i>
+        <span>Quick Help</span>
+    </button>
+
+    <!-- Modal: Quick Help & Instant Price Lookup -->
+    <div id="quickHelpModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="card-madrassa border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-amber-400"></i> Instant Shop Help
+                </h3>
+                <button onclick="closeQuickHelpModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="setQuickHelpReply('stock')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
+                    Is an item in stock?
+                </button>
+                <button onclick="setQuickHelpReply('order')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
+                    How do I order?
+                </button>
+                <button onclick="setQuickHelpReply('student')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
+                    HK Student discount?
+                </button>
+                <button onclick="setQuickHelpReply('location')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-left text-slate-200 font-medium">
+                    Shop location?
+                </button>
+            </div>
+
+            <div id="quickHelpAnswer" class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
+                Tap a question above or type an item name below to check its price instantly.
+            </div>
+
+            <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Instant Price Lookup</label>
+                <input type="text" id="quickPriceInput" oninput="runQuickPriceLookup()" placeholder="Type item name (e.g., Atta, Cp mid wings, Milk)..."
+                       class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                <div id="quickPriceResults" class="mt-2 max-h-40 overflow-y-auto space-y-1.5 text-xs"></div>
+            </div>
+
+            <a href="https://wa.me/85259813744?text=Assalamu%20Alaikum%2C%20I%20checked%20the%20catalog%20and%20want%20to%20confirm%20stock%20for%3A%20" target="_blank"
+               class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-brands fa-whatsapp text-sm"></i> Message on WhatsApp (+852 5981 3744)
+            </a>
+        </div>
+    </div>
 </body>
 </html>
 
