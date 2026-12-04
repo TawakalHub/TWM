@@ -43,24 +43,34 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans">
+<body class="min-h-screen flex flex-col font-sans pb-24">
 
     <!-- Header -->
-    <header class="madrassa-header sticky top-0 z-50 px-4 sm:px-6 py-3.5 shadow-sm">
-        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+    <header class="madrassa-header sticky top-0 z-40 px-4 sm:px-6 py-3.5 shadow-sm">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">
                     <i class="fa-solid fa-mosque"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-base sm:text-lg text-stone-900 leading-tight">Tai Wai Madrassa Shop</h1>
-                    <p class="text-xs text-stone-500">Official Mosque & Community Catalog</p>
+                    <h1 class="font-bold text-sm sm:text-lg text-stone-900 leading-tight">Tai Wai Madrassa Shop</h1>
+                    <p class="text-[11px] sm:text-xs text-stone-500">Official Mosque & Community Catalog</p>
                 </div>
             </div>
-            <!-- STUDENT LOGIN BUTTON -->
-            <button onclick="openStudentLoginModal()" id="studentStatusBtn" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-emerald-200 font-semibold transition-all flex items-center gap-2 shrink-0">
-                <i class="fa-solid fa-graduation-cap text-emerald-600"></i> <span id="loginBtnText">Student Login</span>
-            </button>
+
+            <div class="flex items-center gap-2">
+                <!-- STUDENT LOGIN BUTTON -->
+                <button onclick="openStudentLoginModal()" id="studentStatusBtn" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs px-3 py-2 rounded-xl border border-emerald-200 font-semibold transition-all flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-emerald-600"></i> <span id="loginBtnText">Student Login</span>
+                </button>
+
+                <!-- HEADER CART BUTTON -->
+                <button onclick="openCartModal()" class="relative bg-stone-900 hover:bg-stone-800 text-white text-xs px-3 py-2 rounded-xl font-semibold transition-all flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-cart-shopping text-emerald-400"></i>
+                    <span class="hidden sm:inline">Cart</span>
+                    <span id="headerCartBadge" class="bg-emerald-500 text-stone-950 font-extrabold text-[11px] px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -73,15 +83,15 @@
                 <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
                 <div>
                     <p class="font-bold text-emerald-900">HK Student Pricing Active</p>
-                    <p class="text-xs text-emerald-700">Special discounts applied to eligible items</p>
+                    <p class="text-xs text-emerald-700">Special discounts applied to catalog & cart total</p>
                 </div>
             </div>
             <button onclick="logoutStudent()" class="text-xs bg-white hover:bg-stone-100 text-stone-700 font-medium px-3 py-1.5 rounded-lg border border-stone-300">Logout</button>
         </div>
 
-        <!-- Top Bento Section: Location + WhatsApp Order + Quick Tools -->
+        <!-- Top Bento Section: Location + How to Order -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <!-- Location & Contact Card (2 columns on desktop) -->
+            <!-- Location & Contact Card -->
             <div class="card-madrassa rounded-2xl p-4 sm:p-5 lg:col-span-2 flex flex-col justify-between gap-4">
                 <div class="flex items-start gap-3.5">
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-200">
@@ -108,17 +118,17 @@
                 </div>
             </div>
 
-            <!-- Order / WhatsApp Card (1 column on desktop) -->
+            <!-- Order Instructions Card -->
             <div class="bg-emerald-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-md">
                 <div class="space-y-1">
-                    <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Direct Order & Stock Check</span>
-                    <p class="text-sm sm:text-base font-bold">Order via WhatsApp</p>
-                    <p class="text-xs text-emerald-100/90 leading-relaxed">Tap any item below to check price, or message us directly with your item list.</p>
+                    <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">1-Message Group Order</span>
+                    <p class="text-sm sm:text-base font-bold">Build Your List & Send</p>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed">Click <strong>+ Add</strong> on all items you need, then open your Cart to send the full list in one WhatsApp message.</p>
                 </div>
-                <a href="https://wa.me/85259813744?text=Assalamu%20Alaikum,%20I%20have%20an%20inquiry%20regarding%20Tai%20Wai%20Madrassa%20Shop" target="_blank"
+                <button onclick="openCartModal()"
                    class="w-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
-                    <i class="fa-brands fa-whatsapp text-base"></i> Chat on WhatsApp
-                </a>
+                    <i class="fa-solid fa-bag-shopping"></i> Open Order Cart (<span id="cardCartCount">0</span>)
+                </button>
             </div>
         </div>
 
@@ -147,13 +157,13 @@
         <!-- Item Count Bar -->
         <div class="flex items-center justify-between text-xs text-stone-500 px-1">
             <span id="itemCountLabel">Showing all items</span>
-            <span>Tap any item to order</span>
+            <span>Use + Add to build your order</span>
         </div>
 
         <!-- Responsive Inventory Grid: 1 col phone, 2 col tablet, 3 col laptop -->
         <div id="itemList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
 
-        <!-- Coming Soon Features (Placed cleanly below catalog) -->
+        <!-- Coming Soon Features -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <button onclick="showComingSoon('Barcode Scanner')" class="card-madrassa rounded-xl p-3.5 flex items-center justify-between hover:border-emerald-500 transition-all text-left">
                 <div class="flex items-center gap-3">
@@ -191,12 +201,68 @@
         <p><a href="mailto:taiwaimadrassa@gmail.com" class="text-emerald-700 font-medium underline">taiwaimadrassa@gmail.com</a> • <a href="tel:+85259813744" class="text-emerald-700 font-medium underline">+852 5981 3744</a></p>
     </footer>
 
-    <!-- Floating Quick Help & Price Lookup Button -->
+    <!-- Sticky Bottom Cart Bar (Shows whenever cart has >= 1 item) -->
+    <div id="floatingCartBar" class="fixed bottom-4 left-4 right-4 z-40 hidden">
+        <div class="max-w-3xl mx-auto bg-stone-900 text-white rounded-2xl p-3.5 shadow-2xl border border-stone-700 flex items-center justify-between gap-3">
+            <div onclick="openCartModal()" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold relative shrink-0">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="barItemCount" class="absolute -top-1.5 -right-1.5 bg-amber-400 text-stone-950 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </div>
+                <div>
+                    <p class="text-xs text-stone-400">Estimated Total</p>
+                    <p class="text-base font-extrabold text-white">$<span id="barTotalAmount">0</span> <span class="text-xs font-normal text-stone-400">HKD</span></p>
+                </div>
+            </div>
+            <button onclick="openCartModal()" class="bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors shrink-0">
+                <span>Review & Send</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Quick Help Button (Positioned cleanly above bottom bar) -->
     <button onclick="openQuickHelpModal()" title="Quick Help & Price Check"
-            class="fixed bottom-5 right-5 z-40 bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-3 rounded-full shadow-lg border border-emerald-500 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-transform active:scale-95">
-        <i class="fa-solid fa-circle-question text-base"></i>
-        <span>Quick Help</span>
+            class="fixed bottom-20 right-4 z-30 bg-white hover:bg-stone-50 text-stone-800 px-3.5 py-2.5 rounded-full shadow-lg border border-stone-300 text-xs font-bold flex items-center gap-1.5 transition-transform active:scale-95">
+        <i class="fa-solid fa-circle-question text-emerald-600 text-sm"></i>
+        <span>FAQ</span>
     </button>
+
+    <!-- Modal: Multi-Item Order Cart -->
+    <div id="cartModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white border border-stone-200 w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 shadow-2xl flex flex-col max-h-[88vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+                <h3 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-emerald-600"></i> Your Order List
+                </h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCart()" id="clearCartBtn" class="text-xs text-rose-600 hover:text-rose-700 font-semibold px-2 py-1">Clear All</button>
+                    <button onclick="closeCartModal()" class="text-stone-500 hover:text-stone-900 w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cartItemsList" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+
+            <!-- Cart Footer & WhatsApp Send -->
+            <div id="cartFooter" class="pt-3 border-t border-stone-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-semibold text-stone-600">Estimated Total (<span id="modalTotalItems">0</span> items)</span>
+                    <span class="text-xl font-extrabold text-stone-900">$<span id="modalTotalPrice">0</span> <span class="text-xs font-medium text-stone-500">HKD</span></span>
+                </div>
+
+                <input type="text" id="customerNoteInput" placeholder="Optional note (e.g., pickup time or delivery area)..."
+                       class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-emerald-600">
+
+                <button onclick="sendCartToWhatsApp()"
+                        class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Send Complete Order on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Modal: Quick Help & Instant Price Lookup -->
     <div id="quickHelpModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -226,20 +292,15 @@
             </div>
 
             <div id="quickHelpAnswer" class="bg-stone-50 border border-stone-200 rounded-xl p-3.5 text-xs text-stone-700 leading-relaxed">
-                Tap a question above or type an item name below to check its price instantly.
+                Add all your items using <strong>+ Add</strong>, then open your Cart to send one single WhatsApp message for stock confirmation & order!
             </div>
 
             <div>
-                <label class="block text-[11px] font-semibold text-stone-600 mb-1">Instant Price Lookup</label>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">Quick Price Check</label>
                 <input type="text" id="quickPriceInput" oninput="runQuickPriceLookup()" placeholder="Type item name (e.g., Atta, Cp mid wings, Milk)..."
                        class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-emerald-600">
                 <div id="quickPriceResults" class="mt-2 max-h-40 overflow-y-auto space-y-1.5 text-xs"></div>
             </div>
-
-            <a href="https://wa.me/85259813744?text=Assalamu%20Alaikum%2C%20I%20checked%20the%20catalog%20and%20want%20to%20confirm%20stock%20for%3A%20" target="_blank"
-               class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
-                <i class="fa-brands fa-whatsapp text-sm"></i> Message on WhatsApp (+852 5981 3744)
-            </a>
         </div>
     </div>
 
@@ -279,16 +340,6 @@
             <button onclick="closeComingSoon()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition-colors">
                 Got it
             </button>
-        </div>
-    </div>
-
-    <!-- Modal: Product Details -->
-    <div id="productModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white border border-stone-200 w-full max-w-md rounded-t-2xl sm:rounded-2xl p-5 shadow-2xl relative">
-            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-stone-500 hover:text-stone-900 w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="productModalContent"></div>
         </div>
     </div>
 
@@ -409,8 +460,65 @@
         let currentCategory = 'all';
         let searchQuery = '';
         let isStudentLoggedIn = false;
+        let cart = {}; // { itemId: quantity }
 
-        document.addEventListener('DOMContentLoaded', () => { renderList(); });
+        document.addEventListener('DOMContentLoaded', () => {
+            renderList();
+            updateCartUI();
+        });
+
+        function getActivePrice(item) {
+            return isStudentLoggedIn ? item.studentPrice : item.price;
+        }
+
+        function updateQty(id, delta) {
+            const currentQty = cart[id] || 0;
+            const nextQty = currentQty + delta;
+            if (nextQty <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = nextQty;
+            }
+            renderList();
+            updateCartUI();
+            if (!document.getElementById('cartModal').classList.contains('hidden')) {
+                renderCartModal();
+            }
+        }
+
+        function clearCart() {
+            cart = {};
+            renderList();
+            updateCartUI();
+            renderCartModal();
+        }
+
+        function updateCartUI() {
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            Object.keys(cart).forEach(idStr => {
+                const id = Number(idStr);
+                const qty = cart[id];
+                const item = inventory.find(i => i.id === id);
+                if (item) {
+                    totalItems += qty;
+                    totalPrice += getActivePrice(item) * qty;
+                }
+            });
+
+            document.getElementById('headerCartBadge').innerText = totalItems;
+            document.getElementById('cardCartCount').innerText = totalItems;
+            document.getElementById('barItemCount').innerText = totalItems;
+            document.getElementById('barTotalAmount').innerText = totalPrice;
+
+            const floatingBar = document.getElementById('floatingCartBar');
+            if (totalItems > 0) {
+                floatingBar.classList.remove('hidden');
+            } else {
+                floatingBar.classList.add('hidden');
+            }
+        }
 
         function renderList() {
             const container = document.getElementById('itemList');
@@ -437,11 +545,11 @@
 
             filtered.forEach(item => {
                 const card = document.createElement('div');
-                card.className = "card-madrassa rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all cursor-pointer active:scale-[0.99]";
-                card.onclick = () => showProductModal(item);
-
-                const activePrice = isStudentLoggedIn ? item.studentPrice : item.price;
+                const qty = cart[item.id] || 0;
+                const activePrice = getActivePrice(item);
                 const hasDiscount = isStudentLoggedIn && item.studentPrice < item.price;
+
+                card.className = `card-madrassa rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all ${qty > 0 ? 'ring-2 ring-emerald-500 border-emerald-500' : ''}`;
 
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
@@ -456,20 +564,128 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+                    <div class="flex items-center justify-between pt-2.5 border-t border-stone-100 gap-2">
                         <div>
                             ${item.offer
                                 ? `<span class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 text-[11px] px-2.5 py-0.5 rounded-full font-semibold"><i class="fa-solid fa-tag text-[9px] text-amber-600"></i>${item.offer}</span>`
                                 : `<span class="text-[11px] text-stone-400">Standard price</span>`
                             }
                         </div>
-                        <span class="text-xs font-semibold text-emerald-700 flex items-center gap-1">
-                            Order <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </span>
+
+                        ${qty === 0
+                            ? `<button onclick="updateQty(${item.id}, 1)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 transition-colors shadow-sm shrink-0">
+                                   <i class="fa-solid fa-plus text-[10px]"></i> Add
+                               </button>`
+                            : `<div class="flex items-center gap-2 bg-emerald-50 border border-emerald-300 rounded-xl px-2 py-1 shrink-0">
+                                   <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white hover:bg-stone-100 text-stone-800 font-bold text-xs flex items-center justify-center border border-stone-200">-</button>
+                                   <span class="text-xs font-extrabold text-emerald-900 min-w-[18px] text-center">${qty}</span>
+                                   <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center">+</button>
+                               </div>`
+                        }
                     </div>
                 `;
                 container.appendChild(card);
             });
+        }
+
+        function openCartModal() {
+            renderCartModal();
+            const modal = document.getElementById('cartModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCartModal() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderCartModal() {
+            const listEl = document.getElementById('cartItemsList');
+            const footerEl = document.getElementById('cartFooter');
+            const clearBtn = document.getElementById('clearCartBtn');
+            const ids = Object.keys(cart).map(Number);
+
+            if (ids.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 space-y-2">
+                        <i class="fa-solid fa-basket-shopping text-3xl text-stone-300"></i>
+                        <p class="text-sm font-semibold text-stone-700">Your order list is empty</p>
+                        <p class="text-xs text-stone-500">Tap "+ Add" on items in the catalog to build your order.</p>
+                    </div>
+                `;
+                footerEl.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            footerEl.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            listEl.innerHTML = ids.map(id => {
+                const item = inventory.find(i => i.id === id);
+                if (!item) return '';
+                const qty = cart[id];
+                const unitPrice = getActivePrice(item);
+                const subtotal = unitPrice * qty;
+                totalItems += qty;
+                totalPrice += subtotal;
+
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-stone-50 border border-stone-200 rounded-xl p-3">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-bold text-stone-900 truncate">${item.name}</p>
+                            <p class="text-[11px] text-stone-500">$${unitPrice} HKD each${item.offer ? ` • ${item.offer}` : ''}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="flex items-center gap-1.5 bg-white border border-stone-300 rounded-lg px-1.5 py-0.5">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 text-stone-700 font-bold text-xs hover:bg-stone-100 rounded">-</button>
+                                <span class="text-xs font-extrabold text-stone-900 min-w-[16px] text-center">${qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 text-emerald-700 font-bold text-xs hover:bg-emerald-50 rounded">+</button>
+                            </div>
+                            <span class="text-xs sm:text-sm font-extrabold text-stone-900 w-14 text-right">$${subtotal}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('modalTotalItems').innerText = totalItems;
+            document.getElementById('modalTotalPrice').innerText = totalPrice;
+        }
+
+        function sendCartToWhatsApp() {
+            const ids = Object.keys(cart).map(Number);
+            if (ids.length === 0) return;
+
+            let lines = [];
+            let totalPrice = 0;
+
+            ids.forEach((id, index) => {
+                const item = inventory.find(i => i.id === id);
+                if (!item) return;
+                const qty = cart[id];
+                const unitPrice = getActivePrice(item);
+                const subtotal = unitPrice * qty;
+                totalPrice += subtotal;
+                lines.push(`${index + 1}. ${item.name} x ${qty} = $${subtotal} HKD`);
+            });
+
+            const note = document.getElementById('customerNoteInput').value.trim();
+            const pricingTag = isStudentLoggedIn ? " (HK Student Pricing)" : "";
+
+            let message = `Assalamu Alaikum! I would like to check stock & order from Tai Wai Madrassa Shop${pricingTag}:\n\n`;
+            message += lines.join('\n');
+            message += `\n\n*Estimated Total: $${totalPrice} HKD*`;
+            if (note) {
+                message += `\nNote: ${note}`;
+            }
+
+            const url = `https://wa.me/85259813744?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
         }
 
         function filterCategory(cat) {
@@ -516,6 +732,7 @@
                 document.getElementById('studentActiveBanner').classList.remove('hidden');
                 document.getElementById('loginBtnText').innerText = 'Student Active';
                 renderList();
+                updateCartUI();
             } else {
                 errorMsg.innerText = "Please enter a valid Hong Kong school email ending in .edu.hk";
                 errorMsg.classList.remove('hidden');
@@ -527,6 +744,7 @@
             document.getElementById('studentActiveBanner').classList.add('hidden');
             document.getElementById('loginBtnText').innerText = 'Student Login';
             renderList();
+            updateCartUI();
         }
 
         function showComingSoon(featureName) {
@@ -538,52 +756,6 @@
         function closeComingSoon() {
             document.getElementById('comingSoonModal').classList.add('hidden');
             document.getElementById('comingSoonModal').classList.remove('flex');
-        }
-
-        function showProductModal(item) {
-            const activePrice = isStudentLoggedIn ? item.studentPrice : item.price;
-            const hasDiscount = isStudentLoggedIn && item.studentPrice < item.price;
-            const waText = encodeURIComponent(
-                `Assalamu Alaikum! Is *${item.name}* ($${activePrice} HKD) in stock? I would like to order:`
-            );
-
-            const content = document.getElementById('productModalContent');
-            content.innerHTML = `
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg font-bold text-stone-900 leading-tight">${item.name}</h2>
-                        <span class="text-xs text-stone-500 uppercase tracking-wider font-semibold">${categoryLabels[item.category] || item.category}</span>
-                    </div>
-                </div>
-
-                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 mb-4 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-stone-600">${hasDiscount ? 'HK Student Price' : 'Standard Price'}</p>
-                        ${item.offer ? `<span class="inline-block mt-1 bg-amber-100 text-amber-800 border border-amber-300 text-[11px] px-2.5 py-0.5 rounded-full font-semibold">${item.offer}</span>` : ''}
-                    </div>
-                    <div class="text-right">
-                        ${hasDiscount ? `<span class="text-xs text-stone-400 line-through block">$${item.price} HKD</span>` : ''}
-                        <span class="text-2xl font-extrabold ${hasDiscount ? 'text-emerald-600' : 'text-stone-900'}">$${activePrice}</span>
-                        <span class="text-xs text-stone-500 font-medium">HKD</span>
-                    </div>
-                </div>
-
-                <a href="https://wa.me/85259813744?text=${waText}" target="_blank"
-                   class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm">
-                    <i class="fa-brands fa-whatsapp text-base"></i> Ask Stock / Order on WhatsApp
-                </a>
-            `;
-
-            document.getElementById('productModal').classList.remove('hidden');
-            document.getElementById('productModal').classList.add('flex');
-        }
-
-        function closeProductModal() {
-            document.getElementById('productModal').classList.add('hidden');
-            document.getElementById('productModal').classList.remove('flex');
         }
 
         function openQuickHelpModal() {
@@ -601,13 +773,13 @@
         function setQuickHelpReply(topic) {
             const box = document.getElementById('quickHelpAnswer');
             if (topic === 'stock') {
-                box.innerHTML = '<strong class="text-emerald-800">Stock check:</strong> Prices are listed directly in the catalog and lookup below. Tap any item and hit <strong>Ask Stock / Order on WhatsApp</strong> to confirm live stock.';
+                box.innerHTML = '<strong class="text-emerald-800">Stock check:</strong> Add all items you want to your Cart and click <strong>Send Complete Order on WhatsApp</strong> to confirm live stock in one message.';
             } else if (topic === 'order') {
-                box.innerHTML = '<strong class="text-emerald-800">How to order:</strong> Tap any item card and click <strong>Ask Stock / Order on WhatsApp</strong>, or message <span class="text-emerald-700 font-semibold">+852 5981 3744</span> with your list.';
+                box.innerHTML = '<strong class="text-emerald-800">How to order:</strong> Tap <strong>+ Add</strong> on each item, open your Cart at the bottom, and send the full itemized list to <span class="text-emerald-700 font-semibold">+852 5981 3744</span>.';
             } else if (topic === 'student') {
                 box.innerHTML = '<strong class="text-emerald-800">HK Student pricing:</strong> Click <strong>Student Login</strong> in the top bar and enter a valid Hong Kong school email (<span class="text-emerald-700 font-semibold">.edu.hk</span>) to unlock discounted prices.';
             } else {
-                box.innerHTML = '<strong class="text-emerald-800">Location:</strong> G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK. Message WhatsApp first to confirm availability.';
+                box.innerHTML = '<strong class="text-emerald-800">Location:</strong> G/F, No. 235, Tin Sum Village, Tai Wai, Sha Tin, N.T., HK. Send your cart first to confirm stock before visiting.';
             }
         }
 
@@ -624,10 +796,13 @@
                 return;
             }
             out.innerHTML = matches.map(item => {
-                const price = isStudentLoggedIn ? item.studentPrice : item.price;
+                const price = getActivePrice(item);
                 return `<div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-lg px-3 py-1.5">
                     <span class="text-stone-800 font-medium">${item.name}</span>
-                    <span class="font-bold text-emerald-700">$${price} HKD</span>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-emerald-700">$${price} HKD</span>
+                        <button onclick="updateQty(${item.id}, 1); closeQuickHelpModal();" class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">+ Add</button>
+                    </div>
                 </div>`;
             }).join('');
         }
